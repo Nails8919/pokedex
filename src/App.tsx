@@ -47,11 +47,11 @@ function App() {
   }
 
   return (
-    <div className="bg-linear-to-r/increasing from-indigo-500 to-teal-400">
+    <div className="flex justify-center p-8 bg-linear-to-r/increasing from-indigo-500 to-teal-400">
       {pokemon ?
         <>
-        <div className= "flex flex-col items-center">
-          <p className="text-4xl">{capWord(pokemon.name)}</p>
+        <div className= "flex flex-col items-center bg-gray-300 rounded-lg p-4 w-sm shadow-lg">
+          <p className="text-4xl p-2">{capWord(pokemon.name)}</p>
           <img src={pokemon.sprites.other?.dream_world?.front_default ?? ""} alt={`picture of ${pokemon.name}`} />
           <p>
             {pokemon.stats.map((elem, index) => {
@@ -62,7 +62,8 @@ function App() {
             })
             }
           </p>
-          <p className="text-3xl font underline">Abilities:</p>
+          <div className= "flex flex-col justify-center mt-4 p-4">
+          <p className="text-3xl text-center p-1 font underline">Abilities:</p>
           <ul className="list-disc pl-8">
             {
               pokemon?.abilities.map(skill => {
@@ -70,7 +71,11 @@ function App() {
               })
             }
           </ul>
+          </div>
+          <div className= "mt-4 text-center font-semibold border-2 border-black rounded-lg bg-white w-80"> Listen to my sound!
+            <p> Play Me:</p>
           <audio controls src={pokemon?.cries?.latest}></audio>
+          </div>
         </div>
         </>
         :
